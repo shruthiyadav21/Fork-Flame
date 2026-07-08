@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Savory Spot</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <h1>🍽 Fork & Flame</h1>
+
+        <p>Welcome Back</p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password">
+
+        <label class="remember">
+
+            <input
+                type="checkbox"
+                id="remember">
+
+            Remember Me
+
+        </label>
+
+        <button onclick="login()">
+            Login
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN WEBSITE ================= -->
+
+<div id="mainApp" style="display:none;">
+
+<header>
+
+<div class="logo">
+
+🍽 TFork & Flame
+
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#hero">Home</a>
+
+<a href="#menuSection">Menu</a>
+
+<a href="#offers">Offers</a>
+
+<a href="#reviews">Reviews</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+<div class="header-right">
+
+<input
+
+type="text"
+
+id="search"
+
+placeholder="Search Food..."
+
+onkeyup="filterMenu()">
+
+<button class="cartBtn"
+
+onclick="toggleCart()">
+
+🛒
+
+<span id="count">
+
+0
+
+</span>
+
+</button>
+
+<button
+
+class="darkBtn"
+
+onclick="toggleDarkMode()">
+
+🌙
+
+</button>
+
+<div class="user-section">
+
+    <span id="userDisplay"></span>
+
+    <button id="logoutBtn" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section
+
+class="hero"
+
+id="hero">
+
+<div class="hero-content">
+
+<h1>
+
+Taste Happiness
+
+</h1>
+
+<p>
+
+Freshly Cooked Meals
+
+Delivered To Your Door
+
+</p>
+
+<button
+
+onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})">
+
+Order Now
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories">
+
+<button onclick="categoryFilter('all')">
+
+🍽 All
+
+</button>
+
+<button onclick="categoryFilter('Pizza')">
+
+🍕
+
+Pizza
+
+</button>
+
+<button onclick="categoryFilter('Burger')">
+
+🍔
+
+Burger
+
+</button>
+
+<button onclick="categoryFilter('Biriyani')">
+
+🍛
+
+Biriyani
+
+</button>
+
+<button onclick="categoryFilter('Dessert')">
+
+🍰
+
+Dessert
+
+</button>
+
+<button onclick="categoryFilter('Drinks')">
+
+🥤
+
+Drinks
+
+</button>
+
+</section>
+
+<!-- ================= TODAY OFFERS ================= -->
+
+<section
+
+id="offers"
+
+class="offers">
+
+<h2>
+
+🔥 Today's Offers
+
+</h2>
+
+<div class="offer-container">
+
+<div class="offer-card">
+
+<h3>
+
+Buy 1 Pizza
+
+</h3>
+
+<p>
+
+Get Coke FREE
+
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h3>
+
+Weekend Offer
+
+</h3>
+
+<p>
+
+20% OFF
+
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h3>
+
+Student Offer
+
+</h3>
+
+<p>
+
+15% OFF
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= MENU ================= -->
+
+<section
+
+id="menuSection">
+
+<h2>
+
+Our Menu
+
+</h2>
+
+<div
+
+class="menu"
+
+id="menu">
+
+</div>
+
+</section>
+
+<!-- ================= CART ================= -->
+
+<div
+
+id="cartPanel"
+
+class="cart hidden">
+
+<h2>
+
+🛒 Your Cart
+
+</h2>
+
+<div
+
+id="cartItems">
+
+</div>
+
+<div class="summary">
+
+<p>
+
+Items :
+
+<span id="itemsTotal">
+
+0
+
+</span>
+
+</p>
+
+<p>
+
+GST :
+
+₹<span id="gst">
+
+0
+
+</span>
+
+</p>
+
+<p>
+
+Delivery :
+
+₹<span id="delivery">
+
+40
+
+</span>
+
+</p>
+
+<p>
+
+Discount :
+
+₹<span id="discount">
+
+0
+
+</span>
+
+</p>
+
+<h3>
+
+Grand Total :
+
+₹<span id="grandTotal">
+
+0
+
+</span>
+
+</h3>
+
+</div>
+
+<input
+
+type="text"
+
+id="coupon"
+
+placeholder="Coupon Code">
+
+<select
+
+id="payment">
+
+<option>
+
+Cash on Delivery
+
+</option>
+
+<option>
+
+UPI
+
+</option>
+
+<option>
+
+Debit Card
+
+</option>
+
+<option>
+
+Credit Card
+
+</option>
+
+</select>
+
+<button onclick="applyCoupon()">
+
+Apply Coupon
+
+</button>
+
+<button onclick="showCheckout()">
+
+Checkout
+
+</button>
+
+<button onclick="downloadBill()">
+
+Download PDF Bill
+
+</button>
+
+</div>
+
+<!-- ================= CHECKOUT ================= -->
+
+<section
+
+id="checkout"
+
+class="checkout hidden">
+
+<h2>
+
+Checkout
+
+</h2>
+
+<input
+
+id="custName"
+
+placeholder="Customer Name">
+
+<input
+
+id="phone"
+
+placeholder="Phone Number">
+
+<textarea
+
+id="address"
+
+placeholder="Delivery Address">
+
+</textarea>
+
+<textarea
+
+id="notes"
+
+placeholder="Order Notes">
+
+</textarea>
+
+<button
+
+onclick="placeOrder()">
+
+Confirm Order
+
+</button>
+
+</section>
+
+<!-- ================= REVIEWS ================= -->
+
+<section
+
+id="reviews">
+
+<h2>
+
+Customer Reviews
+
+</h2>
+
+<div class="review-container">
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+Amazing Food
+
+</p>
+
+<b>
+
+-Abinesh
+
+</b>
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+Fast Delivery
+
+</p>
+
+<b>
+
+-Shruthi
+
+</b>
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐
+
+<p>
+
+Excellent Taste
+
+</p>
+
+<b>
+
+-Harini
+
+</b>
+
+</div>
+
+</div>
+
+</section>
+<footer id="contact">
+
+<h2>Fork & Flame</h2>
+
+<p>📍 Bangalore, India</p>
+
+<p>☎ +91 1234567890</p>
+
+<p>✉ support@fork&flame.com</p>
+
+<div class="social">
+
+<i class="fab fa-facebook"></i>
+
+<i class="fab fa-instagram"></i>
+
+<i class="fab fa-x-twitter"></i>
+
+<i class="fab fa-youtube"></i>
+
+</div>
+
+<p>© 2026 Fork & Flame. All Rights Reserved.</p>
+
+</footer>
+
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</div>
+
+</body>
+</html>
